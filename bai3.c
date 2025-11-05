@@ -21,20 +21,10 @@ int binarySearch(int arr[], int n, int target) {
 
 
 int main() {
-    int size, target;
-    printf("Nhập kích thước của mảng: ");
-    scanf("%d", &size);
+    int arr[] = {7, 9, 10, -4, 5, 8, 2, 1};
+    int target = 5;
+    int size = sizeof(arr) / sizeof(arr[0]);
 
-    int *arr = (int *)malloc(size * sizeof(int));
-
-    printf("Nhập %d phần tử theo thứ tự tăng dần:\n", size);
-    for (int i = 0; i < size; i++) {
-        scanf("%d", &arr[i]);
-    }
-
-    printf("Nhập giá trị cần tìm: ");
-    scanf("%d", &target);
-    
     int result = binarySearch(arr, size, target);
     if (result != -1) {
         printf("Phần tử được tìm thấy tại chỉ số: %d\n", result);
@@ -42,5 +32,4 @@ int main() {
     else {
         printf("Phần tử không được tìm thấy trong mảng.\n");
     }
-    free(arr);
 }
